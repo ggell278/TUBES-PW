@@ -1,0 +1,307 @@
+
+/* ==========================================
+   SANTAP - ADMINISTRATOR
+   Custom styling
+========================================== */
+
+/* LAYOUT UTAMA */
+
+.dashboard-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-wrapper {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #f3f5f4;
+}
+
+.main-content {
+    flex: 1;
+    width: 100%;
+    padding: 30px 32px;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+    flex: 0 0 276px;
+    width: 276px;
+}
+
+.sidebar-brand span {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-profile strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.sidebar-profile small {
+    display: block;
+    font-size: 11px;
+    color: #b7d3c8;
+}
+
+
+/* MENU NAVIGASI */
+
+.sidebar-menu {
+    padding: 0 10px;
+    gap: 4px;
+}
+
+.sidebar-menu a {
+    min-height: 42px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    color: #c1d7ce;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.sidebar-menu a:hover {
+    background-color: #214e42;
+    color: #ffffff;
+}
+
+.sidebar-menu a.active {
+    background-color: #285b4c;
+    color: #ffffff;
+    border-left: 3px solid #f4c95f;
+    padding-left: 9px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 12px 18px;
+    border-top: 1px solid rgba(255,255,255,0.13);
+}
+
+.sidebar-footer a {
+    color: #b9d3c9;
+    font-size: 12px;
+}
+
+
+/* TOPBAR */
+
+.topbar {
+    width: 100%;
+    height: 83px;
+    flex-shrink: 0;
+    padding: 0 30px;
+}
+
+.topbar-search {
+    color: #82928a;
+    font-size: 13px;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* KONTEN HALAMAN */
+
+.welcome-section {
+    margin-bottom: 26px;
+    align-items: flex-start;
+}
+
+.welcome-section > div > p:first-child {
+    font-size: 11px;
+    color: #89978f;
+    margin-bottom: 10px;
+}
+
+.welcome-section h1 {
+    font-size: 27px;
+    font-weight: 600;
+    color: #17271e;
+    margin-bottom: 8px;
+}
+
+.welcome-section > div > p:last-child {
+    font-size: 13px;
+    color: #75867c;
+}
+
+
+/* KARTU TABEL */
+
+.activity-section {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e0e7e2;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.section-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #edf0ee;
+}
+
+.section-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #17271e;
+    margin: 0;
+}
+
+
+/* TABEL */
+
+.activity-section .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.activity-section table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.activity-section thead {
+    background-color: #f5f7f6;
+}
+
+.activity-section th {
+    height: 48px;
+    padding: 0 16px;
+    color: #718178;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.activity-section td {
+    height: 62px;
+    padding: 12px 16px;
+    border-top: 1px solid #e5eae7;
+    font-size: 12px;
+    color: #34483d;
+    white-space: nowrap;
+}
+
+.activity-section tbody tr:hover {
+    background-color: #fafcfb;
+}
+
+
+/* TOMBOL LIHAT BUKTI */
+
+.activity-section td a {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #e5f3ed;
+    color: #28795d;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.activity-section td a:hover {
+    background-color: #28795d;
+    color: white;
+}
+
+
+/* STATUS */
+
+.donation-status {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background-color: #fff2d8;
+    color: #a36c0b;
+}
+
+.status-approved {
+    background-color: #e5f4ef;
+    color: #16735c;
+}
+
+.status-rejected {
+    background-color: #fde9e7;
+    color: #bb493c;
+}
+
+
+/* DATA KOSONG */
+
+.activity-section .empty-message {
+    height: 100px;
+    text-align: center;
+    color: #89968e;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .sidebar {
+        flex-basis: 235px;
+        width: 235px;
+    }
+
+    .main-content {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-basis: auto;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .main-content {
+        padding: 22px 15px;
+    }
+
+    .topbar {
+        height: 65px;
+        padding: 0 15px;
+    }
+
+    .activity-section {
+        overflow: hidden;
+    }
+}

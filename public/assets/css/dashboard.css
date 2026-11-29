@@ -1,0 +1,636 @@
+/* PENGATURAN DASAR */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f5f4;
+    color: #14251d;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* LAYOUT UTAMA */
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.content-area {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 276px;
+    min-width: 276px;
+    min-height: 100vh;
+    background-color: #103c30;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* LOGO SANTAP */
+
+.sidebar-brand {
+    height: 83px;
+    padding: 0 23px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background-color: white;
+    color: #17634e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: normal;
+    flex-shrink: 0;
+}
+
+.sidebar-brand h2 {
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+
+/* PROFIL SIDEBAR */
+
+.sidebar-profile {
+    margin: 18px 16px 25px;
+    padding: 13px;
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #214e42;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 11px;
+}
+
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #f6ca70;
+    color: #183f32;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.sidebar-profile h3 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.sidebar-profile p {
+    font-size: 11px;
+    color: #b7d3c8;
+}
+
+
+/* MENU SIDEBAR */
+
+.sidebar-menu {
+    padding: 0 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-item {
+    min-height: 42px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-radius: 8px;
+    color: #c1d7ce;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+    background-color: #214e42;
+    color: white;
+}
+
+.menu-item.active {
+    background-color: #285b4c;
+    color: white;
+    border-left: 4px solid #f4c95f;
+    padding-left: 9px;
+}
+
+.menu-icon {
+    width: 18px;
+    text-align: center;
+    font-size: 20px;
+}
+
+
+/* BAGIAN BAWAH SIDEBAR */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 12px 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.logout {
+    color: #b9d3c9;
+    font-weight: normal;
+}
+
+
+/* HEADER ATAS */
+
+.topbar {
+    height: 83px;
+    padding: 0 30px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e8ece9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #82928a;
+    width: 55%;
+}
+
+.search-box span {
+    font-size: 24px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: #33483d;
+}
+
+.search-box input::placeholder {
+    color: #8c9992;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.notification-button {
+    width: 43px;
+    height: 43px;
+    border: 1px solid #e1e8e3;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #506b5d;
+}
+
+.topbar-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background-color: #2c8065;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.dropdown-icon {
+    color: #344b3f;
+    font-size: 19px;
+}
+
+
+/* BANNER PRATINJAU */
+
+.preview-banner {
+    min-height: 34px;
+    background-color: #fff5dc;
+    border-bottom: 1px solid #f2e5c3;
+    color: #92703c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 11px;
+    padding: 7px 12px;
+}
+
+
+/* KONTEN DASHBOARD */
+
+.main-content {
+    padding: 38px 29px 35px;
+    background-color: #f3f5f4;
+    min-height: calc(100vh - 117px);
+}
+
+.breadcrumb {
+    font-size: 11px;
+    color: #89978f;
+    margin-bottom: 17px;
+}
+
+
+/* JUDUL DAN SAPAAN */
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+.welcome-section h1 {
+    font-size: 29px;
+    font-weight: normal;
+    color: #101d17;
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    color: #75867c;
+    font-size: 13px;
+}
+
+.donation-button {
+    background-color: #ed694e;
+    color: white;
+    padding: 17px 25px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 5px 15px rgba(237, 105, 78, 0.15);
+    transition: background-color 0.2s;
+}
+
+.donation-button:hover {
+    background-color: #d95840;
+}
+
+.donation-button span {
+    font-size: 23px;
+    font-weight: normal;
+}
+
+
+/* KARTU STATISTIK */
+
+.statistics-section {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 23px;
+}
+
+.stat-card {
+    min-height: 175px;
+    padding: 24px 24px;
+    background-color: white;
+    border: 1px solid #e1e7e3;
+    border-radius: 15px;
+}
+
+.stat-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 21px;
+}
+
+.stat-heading p {
+    color: #718279;
+    font-size: 13px;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background-color: #eff7f3;
+    color: #28795d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    font-weight: bold;
+    color: #111d17;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card small {
+    color: #89968f;
+    font-size: 10px;
+}
+
+
+/* AREA AKTIVITAS DAN NOTIFIKASI */
+
+.dashboard-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(280px, 0.95fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+
+/* KARTU AKTIVITAS */
+
+.activity-section,
+.notification-section {
+    background-color: white;
+    border: 1px solid #e0e7e2;
+    border-radius: 14px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.section-heading {
+    min-height: 88px;
+    padding: 22px 23px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e4e9e6;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+    font-weight: normal;
+    color: #17271e;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    font-size: 11px;
+    color: #85938b;
+}
+
+.section-heading > a {
+    color: #26785c;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* TABEL DONASI */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background-color: #f5f7f6;
+}
+
+th {
+    height: 47px;
+    padding: 0 18px;
+    color: #718178;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+td {
+    height: 66px;
+    padding: 12px 18px;
+    border-top: 1px solid #e5eae7;
+    font-size: 12px;
+    color: #19271f;
+    white-space: nowrap;
+}
+
+td strong {
+    font-size: 12px;
+}
+
+.detail-link {
+    color: #267c5e;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.empty-message {
+    height: 100px;
+    text-align: center;
+    color: #89968e;
+}
+
+
+/* STATUS DONASI */
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background-color: #fff2d8;
+    color: #a36c0b;
+}
+
+.status-approved {
+    background-color: #e5f4ef;
+    color: #16735c;
+}
+
+.status-rejected {
+    background-color: #fde9e7;
+    color: #bb493c;
+}
+
+
+/* KARTU NOTIFIKASI */
+
+.notification-heading-icon {
+    font-size: 21px;
+    color: #287b5e;
+}
+
+.notification-empty {
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #89968e;
+}
+
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 1150px) {
+
+    .sidebar {
+        width: 235px;
+        min-width: 235px;
+    }
+
+    .main-content {
+        padding: 30px 22px;
+    }
+
+    .statistics-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-bottom {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* RESPONSIVE HP */
+
+@media (max-width: 650px) {
+
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .sidebar-brand {
+        height: 70px;
+    }
+
+    .sidebar-profile {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .topbar {
+        height: 65px;
+        padding: 0 15px;
+    }
+
+    .search-box {
+        width: 60%;
+    }
+
+    .main-content {
+        padding: 25px 15px;
+    }
+
+    .welcome-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .statistics-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px 13px;
+        min-height: 150px;
+    }
+
+    .stat-card h2 {
+        font-size: 19px;
+    }
+
+    .stat-heading {
+        align-items: flex-start;
+    }
+
+    .stat-heading p {
+        font-size: 11px;
+    }
+
+    .section-heading {
+        padding: 18px 15px;
+    }
+
+}

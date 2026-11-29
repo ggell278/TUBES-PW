@@ -1,0 +1,1193 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daftar Akun - SANTAP</title>
+
+    <style>
+        /* 1. RESET DAN PENGATURAN DASAR */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9f7;
+            color: #173c32;
+        }
+
+        /* 2. LAYOUT UTAMA */
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* 3. SIDEBAR KIRI */
+
+        .sidebar {
+            width: 33%;
+            background-color: #103d32;
+            color: white;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Logo dan nama website */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background-color: white;
+            color: #103d32;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .logo h2 {
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .logo p {
+            font-size: 9px;
+            margin-top: 4px;
+        }
+
+        /* Konten promosi sidebar */
+        .sidebar-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .sidebar-content .subtitle {
+            color: #7ce0c0;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar-content h1 {
+            font-size: 27px;
+            line-height: 1.35;
+            max-width: 330px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar-content p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #d0e0d9;
+        }
+
+        /* Dekorasi lingkaran pada sidebar */
+        .circle-decoration {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 30px solid rgba(130, 184, 163, 0.35);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -150px;
+        }
+
+        .sidebar-footer {
+            font-size: 10px;
+            color: #8eb5a7;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 4. BAGIAN FORM PENDAFTARAN */
+
+        .main-content {
+            flex: 1;
+            padding: 25px 5%;
+        }
+
+        /* Navigasi bagian atas */
+        .top-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            font-size: 11px;
+        }
+
+        .top-navigation a {
+            text-decoration: none;
+            color: #64756f;
+        }
+
+        /* Pembungkus form */
+        .register-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .register-heading {
+            margin-bottom: 25px;
+        }
+
+        .register-heading .subtitle {
+            color: #168265;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .register-heading h1 {
+            font-size: 30px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: #173c32;
+        }
+
+        .register-heading p {
+            color: #78847f;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* 5. PILIHAN JENIS AKUN */
+
+        .role-selection {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .role-button {
+            background-color: white;
+            border: 1px solid #e5e9e6;
+            border-radius: 8px;
+            padding: 13px 5px;
+            cursor: pointer;
+            color: #173c32;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .role-button:hover {
+            border-color: #5b9b82;
+        }
+
+        /* Tampilan tombol ketika dipilih */
+        .role-button.active {
+            background-color: #f0f7f3;
+            border-color: #5b9b82;
+        }
+
+        .role-icon {
+            display: block;
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .role-button strong {
+            font-size: 12px;
+        }
+
+        /* Tanda centang pada akun terpilih */
+        .role-button.active::after {
+            content: "✓";
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: #32866a;
+            color: white;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            font-size: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 6. FORM INPUT */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        /* Input yang memenuhi satu baris */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: bold;
+            color: #173c32;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0e5e2;
+            border-radius: 6px;
+            background-color: white;
+            font-size: 12px;
+            outline: none;
+            color: #173c32;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #39866d;
+        }
+
+        .form-group input::placeholder {
+            color: #a2aaa6;
+        }
+
+        /* 7. BAGIAN UPLOAD DOKUMEN */
+
+        .document-section {
+            display: none;
+            grid-column: 1 / -1;
+        }
+
+        /* Area upload */
+        .upload-area {
+            border: 1.5px dashed #a9c7b9;
+            border-radius: 8px;
+            background-color: #f8fbf9;
+            transition: 0.2s;
+        }
+
+        .upload-area:hover {
+            background-color: #f0f7f3;
+            border-color: #39866d;
+        }
+
+        /* Label upload sekaligus area yang bisa diklik */
+        .upload-label {
+            min-height: 125px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            font-size: 28px;
+            color: #39866d;
+        }
+
+        .upload-label strong {
+            font-size: 12px;
+            color: #28664f;
+        }
+
+        .upload-label small {
+            font-size: 10px;
+            color: #89958f;
+        }
+
+        /* Preview dokumen setelah dipilih */
+        .preview-container {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            border: 1px solid #e0e8e3;
+            border-radius: 8px;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .preview-container img {
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #e0e5e2;
+        }
+
+        .preview-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .preview-info p {
+            font-size: 11px;
+            overflow-wrap: anywhere;
+            margin-bottom: 8px;
+        }
+
+        .preview-info button {
+            border: none;
+            background: none;
+            color: #e7654b;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .document-note {
+            color: #89958f;
+            font-size: 10px;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
+        /* 8. PERSETUJUAN DAN TOMBOL DAFTAR */
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            margin-top: 18px;
+            margin-bottom: 15px;
+        }
+
+        .terms input {
+            margin-top: 2px;
+        }
+
+        .terms label {
+            font-size: 10px;
+            color: #75827b;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background-color: #ed694d;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-button:hover {
+            background-color: #d9563b;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 11px;
+            color: #7c8781;
+        }
+
+        .login-link a {
+            color: #168265;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* 9. CLASS UNTUK MENYEMBUNYIKAN ELEMEN */
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* 10. RESPONSIVE UNTUK LAYAR KECIL */
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                padding: 25px 20px;
+            }
+
+            .register-wrapper {
+                max-width: 100%;
+            }
+
+            .top-navigation {
+                margin-bottom: 35px;
+            }
+
+            .register-heading h1 {
+                font-size: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width,
+            .document-section {
+                grid-column: 1;
+            }
+
+            .role-selection {
+                gap: 5px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR KIRI -->
+
+        <aside class="sidebar">
+
+            <!-- Logo website -->
+            <div class="logo">
+                <div class="logo-icon">🍴</div>
+
+                <div>
+                    <h2>SANTAP</h2>
+                    <p>Sarana Aksi Nyata untuk Tanggap Pangan</p>
+                </div>
+            </div>
+
+            <!-- Tulisan promosi -->
+            <div class="sidebar-content">
+
+                <div class="subtitle">
+                    EKOSISTEM PANGAN KOLABORATIF
+                </div>
+
+                <h1>
+                    Aksi kecil yang dikelola dengan baik
+                    dapat memberi dampak besar.
+                </h1>
+
+                <p>
+                    Satu akun untuk berpartisipasi, memantau,
+                    dan menjaga setiap proses tetap akuntabel.
+                </p>
+
+            </div>
+
+            <!-- Dekorasi -->
+            <div class="circle-decoration"></div>
+
+            <div class="sidebar-footer">
+                © 2026 SANTAP
+            </div>
+
+        </aside>
+
+
+        <!-- BAGIAN KANAN: FORM PENDAFTARAN -->
+
+        <main class="main-content">
+
+            <!-- Navigasi atas -->
+            <div class="top-navigation">
+
+                <a href="index.html">
+                    ← Kembali ke beranda
+                </a>
+
+                <a href="#">
+                    Butuh bantuan? Hubungi kami
+                </a>
+
+            </div>
+
+
+            <div class="register-wrapper">
+
+                <!-- Judul halaman -->
+                <div class="register-heading">
+
+                    <div class="subtitle">
+                        BERGABUNG DENGAN SANTAP
+                    </div>
+
+                    <h1>Buat akun baru</h1>
+
+                    <p>
+                        Pilih jenis akun. Administrator tidak dapat
+                        mendaftar melalui halaman publik.
+                    </p>
+
+                </div>
+
+
+                <!-- FORM PENDAFTARAN -->
+
+                <form
+                    id="registerForm"
+                    action="register.php"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+                    <!-- Menyimpan jenis akun yang dipilih -->
+                    <input
+                        type="hidden"
+                        name="role"
+                        id="selectedRole"
+                        value="donatur"
+                    >
+
+
+                    <!-- PILIHAN JENIS AKUN -->
+
+                    <div class="role-selection">
+
+                        <button
+                            type="button"
+                            class="role-button active"
+                            data-role="donatur"
+                        >
+                            <span class="role-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#fffff"><path d="M16,13L11.85,8.95Q11.08,8.2 10.54,7.29Q10,6.38 10,5.3q0-1.38 0.96-2.34T13.3,2q0.8,0 1.5,0.34T16,3.25q0.5-0.58 1.2-0.91T18.7,2q1.38,0 2.34,0.96T22,5.3q0,1.07-0.52,1.99t-1.3,1.66L16,13Zm0-2.8l2.73-2.68Q19.2,7.05 19.6,6.51T20,5.3q0-0.55-0.38-0.93T18.7,4q-0.35,0-0.66,0.14T17.5,4.55L16,6.35l-1.5-1.8q-0.22-0.27-0.54-0.41T13.3,4q-0.55,0-0.93,0.38T12,5.3q0,0.67 0.4,1.21t0.88,1.01L16,10.2ZM7,18.5l6.95,1.9l5.95-1.85q-0.13-0.23-0.36-0.39T19,18H13.95q-0.68,0-1.08-0.05t-0.82-0.2L9.73,16.98l0.55-1.95L12.3,15.7q0.43,0.13 1,0.2T15,16q0-0.28-0.16-0.53t-0.39-0.32L8.6,13H7v5.5ZM1,22V11H8.6q0.18,0 0.35,0.04t0.32,0.09l5.88,2.17q0.83,0.3 1.34,1.05T17,16h2q1.25,0 2.13,0.82T22,19v1l-8,2.5L7,20.55V22H1Zm2-2H5V13H3v7ZM16,6.35Z"/></svg></span>
+                            <strong>Donatur</strong>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="role-button"
+                            data-role="penerima"
+                        >
+                            <span class="role-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#fffff"><path d="M1,20V17.2q0-0.85 0.44-1.56q0.44-0.71 1.16-1.09q1.55-0.78 3.15-1.16T9,13t3.25,0.39t3.15,1.16q0.72,0.38 1.16,1.09T17,17.2V20H1Zm18,0V17q0-1.1-0.61-2.11q-0.61-1.01-1.74-1.74q1.27,0.15 2.4,0.51q1.13,0.36 2.1,0.89q0.9,0.5 1.38,1.11T23,17v3H19ZM6.18,10.83Q5,9.65 5,8T6.18,5.18T9,4t2.83,1.18T13,8t-1.17,2.82T9,12T6.18,10.83Zm11.65,0Q16.65,12 15,12q-0.27,0-0.7-0.06T13.6,11.8q0.67-0.8 1.04-1.78T15,8T14.64,5.97T13.6,4.2q0.35-0.13 0.7-0.16T15,4q1.65,0 2.82,1.18T19,8t-1.18,2.82ZM3,18H15V17.2q0-0.27-0.14-0.5q-0.14-0.22-0.36-0.35q-1.35-0.68-2.72-1.01T9,15T6.23,15.34T3.5,16.35Q3.28,16.48 3.14,16.7Q3,16.93 3,17.2V18Zm7.41-8.59Q11,8.82 11,8T10.41,6.59T9,6Q8.18,6 7.59,6.59Q7,7.18 7,8T7.59,9.41T9,10q0.83,0 1.41-0.59ZM9,18ZM9,8Z"/></svg></span>
+                            <strong>Penerima</strong>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="role-button"
+                            data-role="mitra"
+                        >
+                            <span class="role-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#fffff"><path d="M4,6V4H20V6H4ZM4,20V14H3V12L4,7H20l1,5v2H20v6H18V14H14v6H4Zm2-2h6V14H6v4ZM5.05,12h13.9H5.05Zm0,0h13.9l-0.6-3H5.65l-0.6,3Z"/></svg></span>
+                            <strong>Mitra</strong>
+                        </button>
+
+                    </div>
+
+
+                    <!-- DATA UMUM SEMUA PENGGUNA -->
+
+                    <div class="form-grid">
+
+                        <!-- Nama lengkap -->
+                        <div class="form-group">
+
+                            <label for="nama">
+                                Nama lengkap
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nama"
+                                name="nama"
+                                placeholder="Masukkan nama"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Email -->
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="nama@email.com"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Nomor telepon -->
+                        <div class="form-group">
+
+                            <label for="telepon">
+                                Nomor telepon
+                            </label>
+
+                            <input type="tel" id="nomor_telepon"
+                            name="nomor_telepon"
+                            placeholder="Contoh: 081234567890"
+                            maxlength="20" required>
+
+                        </div>
+
+
+                        <!-- KHUSUS PENERIMA -->
+                        <div
+                            class="form-group hidden"
+                            id="jenisPenerimaGroup"
+                        >
+
+                            <label for="jenisPenerima">
+                                Jenis penerima
+                            </label>
+
+                            
+                            <select
+                                id="jenisPenerima"
+                                name="jenis_penerima"
+                                required
+                            >
+                                <option value="">Pilih jenis penerima</option>
+
+                                <option value="mahasiswa">
+                                    Mahasiswa
+                                </option>
+
+                                <option value="masyarakat_umum">
+                                    Masyarakat Umum
+                                </option>
+
+                            </select>
+
+
+                        </div>
+
+
+                        <!-- KHUSUS MITRA -->
+                        <div
+                            class="form-group hidden"
+                            id="namaUsahaGroup"
+                        >
+
+                            <label for="namaUsaha">
+                                Nama usaha
+                            </label>
+
+                            <input
+                                type="text"
+                                id="namaUsaha"
+                                name="nama_usaha"
+                                placeholder="Nama bisnis pangan"
+                                disabled
+                            >
+
+                        </div>
+
+
+                        <!-- UPLOAD DOKUMEN PENERIMA -->
+                        <div
+                            class="document-section"
+                            id="documentSection"
+                        >
+
+                            <div class="form-group">
+
+                                <!-- Label berubah sesuai jenis penerima -->
+                                <label
+                                    for="documentInput"
+                                    id="documentTitle"
+                                >
+                                    Unggah Kartu Tanda Mahasiswa (KTM)
+                                </label>
+
+
+                                <!-- Area untuk memilih file -->
+                                <div class="upload-area">
+
+                                    <label
+                                        for="documentInput"
+                                        class="upload-label"
+                                    >
+
+                                        <span class="upload-icon">
+                                            ☁
+                                        </span>
+
+                                        <strong>
+                                            Klik untuk mengunggah dokumen
+                                        </strong>
+
+                                        <small>
+                                            PNG, JPG, JPEG (Maks. 5 MB)
+                                        </small>
+
+                                    </label>
+
+                                    <input
+                                        type="file"
+                                        id="documentInput"
+                                        name="dokumen_identitas"
+                                        accept=".jpg,.jpeg,.png"
+                                        hidden
+                                    >
+
+                                </div>
+
+
+                                <!-- Prewiew image -->
+                                <div
+                                    class="preview-container"
+                                    id="previewContainer"
+                                >
+
+                                    <!-- Menampilkan gambar yg diupload -->
+                                    <img
+                                        id="previewImage"
+                                        src=""
+                                        alt="Preview dokumen"
+                                    >
+
+                                    <div class="preview-info">
+
+                                        <p id="fileName">
+                                            Nama file
+                                        </p>
+
+                                        <!-- Tombol menghapus dokumen -->
+                                        <button
+                                            type="button"
+                                            id="removeFile"
+                                        >
+                                            Hapus dokumen
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Document security information -->
+                                <p class="document-note">
+                                    Dokumen hanya digunakan oleh
+                                    administrator untuk memverifikasi
+                                    identitas penerima dan tidak
+                                    ditampilkan kepada pengguna lain.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- password -->
+                        <div class="form-group full-width">
+
+                            <label for="password">
+                                Kata sandi
+                            </label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Minimal 8 karakter"
+                                minlength="8"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- agreement -->
+                    <div class="terms">
+
+                        <input
+                            type="checkbox"
+                            id="agreement"
+                            name="agreement"
+                            value="1"
+                            required
+                        >
+
+                        <label for="agreement">
+                            Saya menyetujui
+                            <a href="#">Syarat & Ketentuan</a>
+                            dan
+                            <a href="#">Kebijakan Privasi</a>.
+                        </label>
+
+                    </div>
+
+
+                    <!-- Tombol daftar -->
+                    <button
+                        type="submit"
+                        class="submit-button"
+                    >
+                        Lanjutkan pendaftaran →
+                    </button>
+
+
+                    <!-- Link masuk -->
+                    <div class="login-link">
+
+                        Sudah punya akun?
+
+                        <a href="login.html">
+                            Masuk
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        // 1. MENGAMBIL ELEMEN HTML
+
+        // Tombol pilihan jenis akun
+        const roleButtons = document.querySelectorAll(".role-button");
+
+        // Input untuk menyimpan jenis akun
+        const selectedRole = document.getElementById("selectedRole");
+
+        // Bagian khusus penerima
+        const jenisPenerimaGroup =
+            document.getElementById("jenisPenerimaGroup");
+
+        // Bagian khusus mitra
+        const namaUsahaGroup =
+            document.getElementById("namaUsahaGroup");
+
+        // Input nama usaha
+        const namaUsaha = document.getElementById("namaUsaha");
+
+        // Pilihan jenis penerima
+        const jenisPenerima =
+            document.getElementById("jenisPenerima");
+
+        // Bagian upload dokumen
+        const documentSection =
+            document.getElementById("documentSection");
+
+        // Input file
+        const documentInput =
+            document.getElementById("documentInput");
+
+        // Label dokumen
+        const documentTitle =
+            document.getElementById("documentTitle");
+
+        // Bagian preview
+        const previewContainer =
+            document.getElementById("previewContainer");
+
+        // Gambar preview
+        const previewImage =
+            document.getElementById("previewImage");
+  
+        // Nama file
+        const fileName =
+            document.getElementById("fileName");
+
+        // Tombol hapus file
+        const removeFile =
+            document.getElementById("removeFile");
+
+
+        //2. MENGATUR PERGANTIAN JENIS AKUN
+
+        function changeRole(role) {
+
+            // Simpan jenis akun yang dipilih
+            selectedRole.value = role;
+
+            // Mengatur tampilan tombol aktif
+            roleButtons.forEach(button => {
+
+                button.classList.remove("active");
+
+                if (button.dataset.role === role) {
+                    button.classList.add("active");
+                }
+
+            });
+
+
+            // Sembunyikan semua bagian khusus terlebih dahulu
+            jenisPenerimaGroup.classList.add("hidden");
+
+            namaUsahaGroup.classList.add("hidden");
+
+            documentSection.style.display = "none";
+
+
+            // Nonaktifkan input khusus yang tidak digunakan
+            jenisPenerima.disabled = true;
+
+            namaUsaha.disabled = true;
+
+            documentInput.disabled = true;
+
+            documentInput.required = false;
+
+
+            // Jika memilih DONATUR
+
+            if (role === "donatur") {
+
+                // Donatur tidak memerlukan dokumen identitas
+                resetDocument();
+
+            }
+
+
+            //Jika memilih PENERIMA
+
+            else if (role === "penerima") {
+
+                // Tampilkan pilihan jenis penerima
+                jenisPenerimaGroup.classList.remove("hidden");
+
+                // Tampilkan bagian upload dokumen
+                documentSection.style.display = "block";
+
+                // Aktifkan input jenis penerima
+                jenisPenerima.disabled = false;
+
+                // Aktifkan upload dokumen
+                documentInput.disabled = false;
+
+                // Dokumen wajib diunggah
+                documentInput.required = true;
+
+                // Sesuaikan label KTM atau KTP
+                updateDocumentTitle();
+
+            }
+
+
+            // Jika memilih MITRA
+
+            else if (role === "mitra") {
+
+                // Tampilkan input nama usaha
+                namaUsahaGroup.classList.remove("hidden");
+
+                // Aktifkan input nama usaha
+                namaUsaha.disabled = false;
+
+                // Nama usaha wajib diisi
+                namaUsaha.required = true;
+
+                // Hapus dokumen jika sebelumnya memilih penerima
+                resetDocument();
+
+            }
+
+        }
+
+
+        // 3. EVENT KLIK PILIHAN JENIS AKUN
+
+        roleButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                // Ambil nilai data-role dari tombol
+                const role = this.dataset.role;
+
+                // Jalankan fungsi pergantian akun
+                changeRole(role);
+
+            });
+
+        });
+
+
+        // 4. MENGUBAH LABEL KTM / KTP
+
+        function updateDocumentTitle() {
+
+            if (jenisPenerima.value === "mahasiswa") {
+
+                // Jika mahasiswa, dokumen yang diminta adalah KTM
+                documentTitle.textContent =
+                    "Unggah Kartu Tanda Mahasiswa (KTM)";
+
+            }
+
+            else {
+
+                // Jika masyarakat umum, dokumen yang diminta adalah KTP
+                documentTitle.textContent =
+                    "Unggah Kartu Tanda Penduduk (KTP)";
+
+            }
+
+            // Hapus dokumen lama ketika jenis penerima berubah
+            resetDocument();
+
+        }
+
+
+        // Jalankan fungsi ketika pilihan jenis penerima berubah
+        jenisPenerima.addEventListener(
+            "change",
+            updateDocumentTitle
+        );
+
+
+        //5. VALIDASI DAN PREVIEW FILE
+
+        // Variabel untuk menyimpan URL preview gambar
+        let previewURL = null;
+
+        // Maksimal ukuran file = 5 MB
+        const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+        // Format file yang diperbolehkan
+        const ALLOWED_TYPES = [
+            "image/jpeg",
+            "image/png"
+        ];
+
+
+        documentInput.addEventListener("change", function () {
+
+            // Ambil file yang dipilih pengguna
+            const file = this.files[0];
+
+            // Jika tidak ada file, hentikan fungsi
+            if (!file) return;
+
+
+            // Validasi format file
+
+            if (!ALLOWED_TYPES.includes(file.type)) {
+
+                alert(
+                    "Format file tidak didukung! " +
+                    "Silakan unggah JPG, JPEG, atau PNG."
+                );
+
+                resetDocument();
+
+                return;
+
+            }
+
+
+            // Validasi ukuran fil
+
+            if (file.size > MAX_FILE_SIZE) {
+
+                alert(
+                    "Ukuran dokumen terlalu besar! " +
+                    "Maksimal ukuran file adalah 5 MB."
+                );
+
+                resetDocument();
+
+                return;
+
+            }
+
+
+            // Membuat preview gambar
+
+            // Hapus URL preview lama jika ada
+            if (previewURL) {
+
+                URL.revokeObjectURL(previewURL);
+
+            }
+
+            // Membuat URL sementara dari file gambar
+            previewURL = URL.createObjectURL(file);
+
+            // Masukkan URL ke elemen gambar
+            previewImage.src = previewURL;
+
+            // Tampilkan nama file
+            fileName.textContent = file.name;
+
+            // Tampilkan bagian preview
+            previewContainer.style.display = "flex";
+
+        });
+
+
+        // 6. MENGHAPUS DOKUMEN
+
+        function resetDocument() {
+
+            // Kosongkan input file
+            documentInput.value = "";
+
+            // Sembunyikan preview
+            previewContainer.style.display = "none";
+
+            // Hapus gambar preview
+            previewImage.removeAttribute("src");
+
+            // Kosongkan nama file
+            fileName.textContent = "";
+
+            // Hapus URL sementara untuk menghemat memori
+            if (previewURL) {
+
+                URL.revokeObjectURL(previewURL);
+
+                previewURL = null;
+
+            }
+
+        }
+
+
+        // Jalankan reset ketika tombol hapus diklik
+        removeFile.addEventListener("click", resetDocument);
+
+
+        // 7. INISIALISASI HALAMAN
+
+        // Ketika halaman pertama kali dibuka,
+        // jenis akun default adalah Donatur.
+
+        changeRole("donatur");
+
+
+    </script>
+
+</body>
+</html>

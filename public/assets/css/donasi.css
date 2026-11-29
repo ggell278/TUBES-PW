@@ -1,0 +1,123 @@
+/* FORMULIR DONASI */
+
+#form-donasi .table-container {
+    padding: 24px;
+}
+
+#form-donasi form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 600px;
+}
+
+#form-donasi label {
+    color: #24483e;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+#form-donasi input[type="number"],
+#form-donasi input[type="file"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce5e0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #24483e;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#form-donasi input:focus {
+    outline: none;
+    border-color: #287d65;
+    box-shadow: 0 0 0 3px rgba(40, 125, 101, 0.1);
+}
+
+#form-donasi button {
+    width: fit-content;
+    margin-top: 12px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f2674f;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#form-donasi button:hover {
+    background-color: #df563f;
+}
+
+
+/* TABEL RIWAYAT DONASI */
+
+#riwayat-donasi .table-container {
+    padding: 0;
+    overflow-x: auto;
+}
+
+#riwayat-donasi table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#riwayat-donasi thead {
+    background-color: #f5f7f6;
+}
+
+#riwayat-donasi th {
+    padding: 16px 20px;
+    color: #637b72;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 1px solid #e1e8e4;
+}
+
+#riwayat-donasi td {
+    padding: 18px 20px;
+    color: #263c34;
+    font-size: 13px;
+    border-bottom: 1px solid #e1e8e4;
+}
+
+#riwayat-donasi tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#riwayat-donasi .empty-message {
+    height: 100px;
+    text-align: center;
+    color: #82938c;
+}
+
+/* BADGE STATUS DONASI */
+
+.donation-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background-color: #fff2d9;
+    color: #a86b12;
+}
+
+.status-approved {
+    background-color: #e3f3ed;
+    color: #26785f;
+}
+
+.status-rejected {
+    background-color: #fde8e6;
+    color: #c34c42;
+}
